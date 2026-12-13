@@ -1,0 +1,139 @@
+/* 🌈 BLUE PALETTE BACKGROUND */
+.intro-container {
+    width: 100vw;
+    height: 100vh;
+
+    background: linear-gradient(180deg,
+            #8FC3FF 0%,
+            #A2D2FF 25%,
+            #BDE0FE 50%,
+            #D1E8FC 75%,
+            #E5F0FA 100%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* 🌍 EARTH */
+.earth {
+    width: 280px;
+    opacity: 0;
+    transform: scale(0.5);
+    animation: earthPop 1.6s ease-out forwards;
+}
+
+@keyframes earthPop {
+    0% {
+        opacity: 0;
+        transform: scale(0.4);
+    }
+
+    70% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* 📝 ERRANTRIX TEXT */
+.brand {
+    margin-top: 22px;
+    font-size: 64px;
+    font-weight: 800;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+        "Segoe UI", sans-serif;
+
+    color: #1A2A4F;
+    /* darker blue for contrast */
+    letter-spacing: 0.12em;
+
+    opacity: 0;
+    animation: textFade 1s ease forwards;
+    animation-delay: 1.8s;
+}
+
+@keyframes textFade {
+    to {
+        opacity: 1;
+    }
+}
+
+/* 🛵 SCOOTER WRAPPER */
+.scooter-wrapper {
+    position: absolute;
+    bottom: 40%;
+    left: -220px;
+
+    animation: scooterMove 2.5s linear forwards;
+    animation-delay: 3s;
+}
+
+.scooter {
+    width: 130px;
+    display: block;
+}
+
+/* Linear left → right movement */
+@keyframes scooterMove {
+    0% {
+        left: -220px;
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    100% {
+        left: calc(50% + 190px);
+        /* stops after X */
+        opacity: 1;
+    }
+}
+
+/* 💨 SMOKE */
+.smoke {
+    position: absolute;
+    bottom: 16px;
+    left: -25px;
+}
+
+.smoke span {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: rgba(26, 42, 79, 0.4);
+    /* blue toned smoke */
+    border-radius: 50%;
+    animation: smokeFloat 1.3s infinite ease-out;
+}
+
+.smoke span:nth-child(2) {
+    left: -12px;
+    animation-delay: 0.2s;
+}
+
+.smoke span:nth-child(3) {
+    left: -24px;
+    animation-delay: 0.4s;
+}
+
+@keyframes smokeFloat {
+    0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.6;
+    }
+
+    100% {
+        transform: translateY(-20px) scale(1.5);
+        opacity: 0;
+    }
+}
